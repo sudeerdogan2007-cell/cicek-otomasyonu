@@ -1,0 +1,39 @@
+# ---- Visual Studio ----
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# ---- Derleme çıktıları ----
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+x64/
+x86/
+*.exe
+*.dll
+*.pdb
+*.cache
+
+# ---- NuGet ----
+packages/
+*.nupkg
+project.lock.json
+
+# ---- Veritabanı yedekleri ve ham dosyaları ----
+# (Yedek dosyaları GitHub'a yüklenmez; veritabanının kurulumu .sql scriptleriyle yapılır.)
+*.bak
+*.mdf
+*.ldf
+*.ndf
+
+# ---- Geçici dosyalar ----
+*.tmp
+*.log
+Thumbs.db
+desktop.ini

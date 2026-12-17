@@ -60,6 +60,42 @@ Tablolar arasındaki ilişkiler (foreign key):
 2. `New Query` ile yeni sorgu açıyorum.
 3. `CREATE` ile veritabanını kurdum, tabloları da bu şekilde oluşturdum.
 4. Daha sonra `Edit Top 200 Rows` seçeneğiyle verilerimi ekledim.
+5. Saklı yordamları `veritabani/03_sakli_yordamlar.sql` dosyasını çalıştırarak oluşturdum.
+
+## Saklı Yordamlar
+
+Veritabanındaki işlemleri saklı yordam (stored procedure) ile yaptım. Saklı yordam,
+SQL Server'da kayıtlı duran ve çağrılınca çalışan SQL kodudur; her seferinde uzun sorgu
+yazmak yerine yordamın adını ve parametrelerini vererek çalıştırıyorum. Yordamları
+`CREATE PROCEDURE` yapısıyla oluşturdum; dosyada `CREATE OR ALTER PROCEDURE` yazıyor,
+yani "yoksa oluştur, varsa güncelle". Kodlar `veritabani/03_sakli_yordamlar.sql`
+dosyasında.
+
+Her tablo için dört yordam var:
+
+- **Ekle:** Yeni kayıt ekler (kategori, ürün, müşteri, sipariş gibi).
+- **Listele:** Kayıtları listeler. Ürün, sipariş ve satış listelerinde JOIN ile diğer
+  tablolardaki isimler de gösterilir.
+- **Guncelle:** Kaydı ID'sine göre günceller (fiyat, stok, durum gibi).
+- **Sil:** Kaydı ID'sine göre siler. Bağlı kayıt varsa silmez ve Türkçe uyarı verir.
+  Örneğin ürünü olan bir kategori, siparişi olan bir müşteri silinemez.
+
+Kullandığım SQL işlevleri: `GETDATE()` (tarih), `ISNULL()` (boş tarih kontrolü),
+`EXISTS` (bağlı kayıt kontrolü) ve `THROW` (hata mesajı).
+
+Yordam isimlerinin anlamı: `sp_` saklı yordam olduğunu, sonraki kelime (`Kategori`,
+`Urun`, `Musteri` gibi) hangi tabloya ait olduğunu, en sonda `Ekle` / `Listele` /
+`Guncelle` / `Sil` ise ne yaptığını gösterir. Örneğin `sp_UrunEkle` ürün ekler,
+`sp_SatisSil` satışı siler, `sp_MusterileriListele` müşterileri listeler.
+
+| Tablo | Ekle | Listele | Güncelle | Sil |
+|---|---|---|---|---|
+| Kategoriler | `sp_KategoriEkle` | `sp_KategorileriListele` | `sp_KategoriGuncelle` | `sp_KategoriSil` |
+| Tedarikçiler | `sp_TedarikciEkle` | `sp_TedarikcileriListele` | `sp_TedarikciGuncelle` | `sp_TedarikciSil` |
+| Ürünler | `sp_UrunEkle` | `sp_UrunleriListele` | `sp_UrunGuncelle` | `sp_UrunSil` |
+| Müşteriler | `sp_MusteriEkle` | `sp_MusterileriListele` | `sp_MusteriGuncelle` | `sp_MusteriSil` |
+| Siparişler | `sp_SiparisEkle` | `sp_SiparisleriListele` | `sp_SiparisGuncelle` | `sp_SiparisSil` |
+| Satışlar | `sp_SatisEkle` | `sp_SatislariListele` | `sp_SatisGuncelle` | `sp_SatisSil` |
 
 ## Yapılanlar
 
@@ -67,4 +103,5 @@ Tablolar arasındaki ilişkiler (foreign key):
 - [x] Tablolar arasındaki ilişkileri (foreign key) ekledim
 - [x] İlişkileri gösteren diyagramı README'ye ekledim
 - [x] Veritabanını ve tabloları oluştururken SQL Server'ın hazır araçlarını kullandım
+- [x] Her tablo için ekleme, listeleme, güncelleme ve silme saklı yordamlarını yazdım
 - [x] Projeyi GitHub'a yükledim

@@ -1,13 +1,6 @@
--- Çiçek Otomasyonu - örnek test verileri
--- Tablolara örnek kayıtlar ekler. Önce 01_veritabani_ve_tablolar.sql
--- dosyasını çalıştırmış olmak gerekir.
--- Script tekrar çalıştırılabilir: bir tabloda kayıt varsa o tabloya
--- yeniden ekleme yapmaz. ID'ler sabit yazıldığı için ilişkiler bozulmaz.
-
 USE [Çiçek_Otomasyonu];
 GO
 
--- 1) Kategoriler
 IF NOT EXISTS (SELECT 1 FROM dbo.Kategoriler)
 BEGIN
     SET IDENTITY_INSERT dbo.Kategoriler ON;
@@ -22,7 +15,6 @@ BEGIN
 END
 GO
 
--- 2) Tedarikçiler
 IF NOT EXISTS (SELECT 1 FROM dbo.Tedarikciler)
 BEGIN
     SET IDENTITY_INSERT dbo.Tedarikciler ON;
@@ -36,7 +28,6 @@ BEGIN
 END
 GO
 
--- 3) Ürünler (Kategori_Id ve Tedarikci_Id yukarıdaki kayıtların ID'lerine bağlıdır)
 IF NOT EXISTS (SELECT 1 FROM dbo.Urunler)
 BEGIN
     SET IDENTITY_INSERT dbo.Urunler ON;
@@ -54,7 +45,6 @@ BEGIN
 END
 GO
 
--- 4) Müşteriler
 IF NOT EXISTS (SELECT 1 FROM dbo.Musteriler)
 BEGIN
     SET IDENTITY_INSERT dbo.Musteriler ON;
@@ -68,7 +58,6 @@ BEGIN
 END
 GO
 
--- 5) Siparişler
 IF NOT EXISTS (SELECT 1 FROM dbo.Siparisler)
 BEGIN
     SET IDENTITY_INSERT dbo.Siparisler ON;
@@ -84,7 +73,6 @@ BEGIN
 END
 GO
 
--- 6) Satışlar (4 numaralı sipariş henüz hazırlanıyor, bu yüzden satış kaydı yok)
 IF NOT EXISTS (SELECT 1 FROM dbo.Satislar)
 BEGIN
     SET IDENTITY_INSERT dbo.Satislar ON;
@@ -97,3 +85,4 @@ BEGIN
     SET IDENTITY_INSERT dbo.Satislar OFF;
 END
 GO
+

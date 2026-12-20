@@ -1,7 +1,3 @@
-﻿-- Çiçek Otomasyonu - veritabanı ve tablolar
--- Kullanımı: SSMS'te New Query açıp bu dosyayı çalıştırın (F5).
--- Script veritabanını, 6 tabloyu ve aralarındaki ilişkileri oluşturur.
-
 IF DB_ID(N'Çiçek_Otomasyonu') IS NULL
 BEGIN
     CREATE DATABASE [Çiçek_Otomasyonu];
@@ -10,7 +6,7 @@ GO
 
 USE [Çiçek_Otomasyonu];
 GO
-/****** Object:  Table [dbo].[Kategoriler]    Script Date: 16.12.2026 21:40:57 ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -29,7 +25,7 @@ CREATE TABLE [dbo].[Kategoriler](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Musteriler]    Script Date: 16.12.2026 21:40:57 ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -46,7 +42,7 @@ CREATE TABLE [dbo].[Musteriler](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Satislar]    Script Date: 16.12.2026 21:40:57 ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -67,7 +63,7 @@ CREATE TABLE [dbo].[Satislar](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Siparisler]    Script Date: 16.12.2026 21:40:57 ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -88,7 +84,7 @@ CREATE TABLE [dbo].[Siparisler](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Tedarikciler]    Script Date: 16.12.2026 21:40:57 ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -105,7 +101,7 @@ CREATE TABLE [dbo].[Tedarikciler](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[Urunler]    Script Date: 16.12.2026 21:40:57 ******/
+
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -153,3 +149,4 @@ REFERENCES [dbo].[Tedarikciler] ([Tedarikçi_İd])
 GO
 ALTER TABLE [dbo].[Urunler] CHECK CONSTRAINT [FK_Urunler_Tedarikciler]
 GO
+

@@ -61,6 +61,7 @@ Tablolar arasındaki ilişkiler (foreign key):
 3. `CREATE` ile veritabanını kurdum, tabloları da bu şekilde oluşturdum.
 4. Daha sonra `Edit Top 200 Rows` seçeneğiyle verilerimi ekledim.
 5. Saklı yordamları `veritabani/03_sakli_yordamlar.sql` dosyasını çalıştırarak oluşturdum.
+6. Trigger'ları `veritabani/04_triggerlar.sql` dosyasını çalıştırarak oluşturdum.
 
 ## Saklı Yordamlar
 
@@ -97,6 +98,18 @@ Yordam isimlerinin anlamı: `sp_` saklı yordam olduğunu, sonraki kelime (`Kate
 | Siparişler | `sp_SiparisEkle` | `sp_SiparisleriListele` | `sp_SiparisGuncelle` | `sp_SiparisSil` |
 | Satışlar | `sp_SatisEkle` | `sp_SatislariListele` | `sp_SatisGuncelle` | `sp_SatisSil` |
 
+## Trigger'lar
+
+Trigger, bir tabloya ekleme, silme veya güncelleme yapıldığında otomatik çalışan koddur.
+Ben üç trigger yazdım:
+
+- `trg_SiparisEkle_StokDusur`: Sipariş eklenince ürünün stoğunu sipariş adedi kadar
+  azaltır. Stok yetersizse siparişi eklemez ve uyarı verir.
+- `trg_SiparisSil_StokGeriEkle`: Sipariş silinince stoğu geri ekler.
+- `trg_SatisEkle_DurumGuncelle`: Satış eklenince siparişin durumunu "Teslim Edildi" yapar.
+
+Kodlar `veritabani/04_triggerlar.sql` dosyasında.
+
 ## Yapılanlar
 
 - [x] Veritabanını ve 6 tabloyu oluşturdum
@@ -104,4 +117,5 @@ Yordam isimlerinin anlamı: `sp_` saklı yordam olduğunu, sonraki kelime (`Kate
 - [x] İlişkileri gösteren diyagramı README'ye ekledim
 - [x] Veritabanını ve tabloları oluştururken SQL Server'ın hazır araçlarını kullandım
 - [x] Her tablo için ekleme, listeleme, güncelleme ve silme saklı yordamlarını yazdım
+- [x] Sipariş ve satış işlemleri için trigger'ları yazdım
 - [x] Projeyi GitHub'a yükledim

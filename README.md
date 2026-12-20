@@ -62,6 +62,7 @@ Tablolar arasındaki ilişkiler (foreign key):
 4. Daha sonra `Edit Top 200 Rows` seçeneğiyle verilerimi ekledim.
 5. Saklı yordamları `veritabani/03_sakli_yordamlar.sql` dosyasını çalıştırarak oluşturdum.
 6. Trigger'ları `veritabani/04_triggerlar.sql` dosyasını çalıştırarak oluşturdum.
+7. Index'leri `veritabani/05_indexler.sql` dosyasını çalıştırarak oluşturdum.
 
 ## Saklı Yordamlar
 
@@ -110,6 +111,24 @@ Ben üç trigger yazdım:
 
 Kodlar `veritabani/04_triggerlar.sql` dosyasında.
 
+## Index'ler
+
+Index (indeks), tablodaki kayıtları daha hızlı bulmak için kullanılan bir yapıdır.
+Bir tabloda aradığımız değere daha kısa yoldan ulaşmamızı sağlar.
+
+Ben dört tane nonclustered index ekledim, her biri farklı bir tabloda. Index'lerde
+`INCLUDE` da kullandım; yani arama sütununun yanına sorguda lazım olan sütunları da
+ekledim:
+
+| Index adı | Tablo | Key sütunu | INCLUDE sütunları | Ne işe yarar? |
+|---|---|---|---|---|
+| `IX_Urunler_Kategori_Id` | Urunler | `Kategori_Id` | `Urun_Adı`, `Birim_Fiyat`, `Stok_Adedi`, `Aktif_mi` | Bir kategorideki ürünleri bulmayı hızlandırır |
+| `IX_Siparisler_Musteri_Id` | Siparisler | `Musteri_Id` | `Siparis_Tarihi`, `Durum`, `Adet` | Bir müşterinin siparişlerini bulmayı hızlandırır |
+| `IX_Satislar_Satis_Tarihi` | Satislar | `Satis_Tarihi` | `Toplam_Tutar`, `Odeme_Yöntemi` | Satışları tarihe göre aramayı hızlandırır |
+| `IX_Musteriler_Ad_Soyad` | Musteriler | `Ad_Soyad` | `Telefon`, `Eposta` | Müşteriyi isme göre bulmayı hızlandırır |
+
+Kodlar `veritabani/05_indexler.sql` dosyasında.
+
 ## Yapılanlar
 
 - [x] Veritabanını ve 6 tabloyu oluşturdum
@@ -118,4 +137,5 @@ Kodlar `veritabani/04_triggerlar.sql` dosyasında.
 - [x] Veritabanını ve tabloları oluştururken SQL Server'ın hazır araçlarını kullandım
 - [x] Her tablo için ekleme, listeleme, güncelleme ve silme saklı yordamlarını yazdım
 - [x] Sipariş ve satış işlemleri için trigger'ları yazdım
+- [x] Her biri farklı tabloda olmak üzere 4 nonclustered index ekledim
 - [x] Projeyi GitHub'a yükledim

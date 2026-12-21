@@ -63,6 +63,7 @@ Tablolar arasındaki ilişkiler (foreign key):
 5. Saklı yordamları `veritabani/03_sakli_yordamlar.sql` dosyasını çalıştırarak oluşturdum.
 6. Trigger'ları `veritabani/04_triggerlar.sql` dosyasını çalıştırarak oluşturdum.
 7. Index'leri `veritabani/05_indexler.sql` dosyasını çalıştırarak oluşturdum.
+8. Özel sorguları `veritabani/06_ozel_sorgular.sql` dosyasından çalıştırarak denedim.
 
 ## Saklı Yordamlar
 
@@ -129,6 +130,33 @@ ekledim:
 
 Kodlar `veritabani/05_indexler.sql` dosyasında.
 
+## Özel Sorgular
+
+Özel sorgular, veritabanındaki bilgilere bakıp sonuç çıkarmak için yazdığım sorgulardır.
+Ödevde istenen "en pahalı ürün" ve "en çok ürün satın alan müşteri" sorguları da burada.
+Toplam 10 sorgu yazdım:
+
+| # | Sorgu | Ne yapıyor? | Kullandığım yapılar |
+|---|---|---|---|
+| 1 | En pahalı ürün | Ürünün adını, kategorisini, tedarikçisini ve fiyatını getirir | `JOIN`, `TOP 1`, `ORDER BY` |
+| 2 | En çok ürün satın alan müşteri | Müşterinin sipariş sayısını, toplam ürün adedini ve toplam harcamasını getirir | `JOIN`, `GROUP BY`, `SUM`, `TOP 1` |
+| 3 | Kategori bazında ürün sayısı ve ortalama fiyat | Her kategoride kaç ürün olduğunu ve ortalama fiyatını gösterir | `JOIN`, `COUNT`, `AVG`, `GROUP BY` |
+| 4 | Satışı olmayan siparişler | Satış kaydı olmayan siparişleri müşteri ve ürün adıyla listeler | `LEFT JOIN`, `IS NULL` |
+| 5 | En çok sipariş edilen ürün | Sipariş adetlerini toplayıp en yüksek olan ürünü bulur | `SUM`, `GROUP BY`, `TOP 1` |
+| 6 | Tedarikçi bazında ürün sayısı ve toplam stok | Tedarikçilerin ürün sayısını ve toplam stoğunu listeler | `LEFT JOIN`, `GROUP BY`, `SUM` |
+| 7 | Ödeme yöntemine göre satışlar | Her ödeme yöntemindeki satış sayısını ve toplam tutarı gösterir | `GROUP BY`, `COUNT`, `SUM` |
+| 8 | Aylık sipariş sayısı ve ciro | Siparişleri yıl ve aya göre gruplayıp ciroyu hesaplar | `YEAR`, `MONTH`, `LEFT JOIN`, `GROUP BY` |
+| 9 | Her kategorinin en pahalı ürünü | Her kategorideki en pahalı ürünü bulur | Alt sorgu, `MAX` |
+| 10 | Her müşterinin en son siparişi | Müşterilerin en son siparişini ve durumunu getirir | Alt sorgu, `MAX`, `JOIN` |
+
+Sorgularda tabloları `JOIN` ile birleştirdim, `GROUP BY` ile grupladım ve `LEFT JOIN` ile
+kaydı olmayanları da gösterdim. 9 ve 10. sorgularda alt sorgu içinde `MAX` kullandım.
+Böylece her kategorinin en pahalı ürününü ve her müşterinin en son siparişini buldum.
+6. sorguda ekstra bir filtre yok; bütün tedarikçiler listeleniyor. Örneğin 1. sorgu
+Karışık Mevsim Buketi'ni, 2. sorgu Zeynep Arslan'ı getiriyor.
+
+Kodlar `veritabani/06_ozel_sorgular.sql` dosyasında.
+
 ## Yapılanlar
 
 - [x] Veritabanını ve 6 tabloyu oluşturdum
@@ -138,4 +166,5 @@ Kodlar `veritabani/05_indexler.sql` dosyasında.
 - [x] Her tablo için ekleme, listeleme, güncelleme ve silme saklı yordamlarını yazdım
 - [x] Sipariş ve satış işlemleri için trigger'ları yazdım
 - [x] Her biri farklı tabloda olmak üzere 4 nonclustered index ekledim
+- [x] Özel sorguları (en pahalı ürün, en çok ürün satın alan müşteri gibi) yazdım ve README'ye ekledim
 - [x] Projeyi GitHub'a yükledim

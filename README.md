@@ -64,6 +64,7 @@ Tablolar arasındaki ilişkiler (foreign key):
 6. Trigger'ları `veritabani/04_triggerlar.sql` dosyasını çalıştırarak oluşturdum.
 7. Index'leri `veritabani/05_indexler.sql` dosyasını çalıştırarak oluşturdum.
 8. Özel sorguları `veritabani/06_ozel_sorgular.sql` dosyasından çalıştırarak denedim.
+9. Görsel uygulamayı `uygulama/CicekOtomasyonu.sln` dosyasından Visual Studio ile açıp çalıştırdım.
 
 ## Saklı Yordamlar
 
@@ -100,14 +101,19 @@ Yordam isimlerinin anlamı: `sp_` saklı yordam olduğunu, sonraki kelime (`Kate
 | Siparişler | `sp_SiparisEkle` | `sp_SiparisleriListele` | `sp_SiparisGuncelle` | `sp_SiparisSil` |
 | Satışlar | `sp_SatisEkle` | `sp_SatislariListele` | `sp_SatisGuncelle` | `sp_SatisSil` |
 
+CRUD yordamlarının yanında arama için `sp_GenelArama` saklı yordamı da var. Bu yordam
+girilen kelimeyi kategori, tedarikçi, ürün, müşteri, sipariş ve satış kayıtlarında arar.
+
 ## Trigger'lar
 
 Trigger, bir tabloya ekleme, silme veya güncelleme yapıldığında otomatik çalışan koddur.
-Ben üç trigger yazdım:
+Ben dört trigger yazdım:
 
 - `trg_SiparisEkle_StokDusur`: Sipariş eklenince ürünün stoğunu sipariş adedi kadar
   azaltır. Stok yetersizse siparişi eklemez ve uyarı verir.
 - `trg_SiparisSil_StokGeriEkle`: Sipariş silinince stoğu geri ekler.
+- `trg_SiparisGuncelle_StokGuncelle`: Sipariş güncellenince eski stoğu geri ekler ve yeni
+  ürün ve adede göre stoğu düşer. Stok yetersizse güncellemeyi geri alır.
 - `trg_SatisEkle_DurumGuncelle`: Satış eklenince siparişin durumunu "Teslim Edildi" yapar.
 
 Kodlar `veritabani/04_triggerlar.sql` dosyasında.
@@ -157,6 +163,43 @@ Karışık Mevsim Buketi'ni, 2. sorgu Zeynep Arslan'ı getiriyor.
 
 Kodlar `veritabani/06_ozel_sorgular.sql` dosyasında.
 
+## Görsel Uygulama
+
+Veritabanını kullanmak için C# Windows Forms ile bir görsel uygulama yaptım. Uygulama
+`.NET Framework 4.8` ile çalışıyor ve proje dosyası `uygulama/CicekOtomasyonu.sln`
+konumunda.
+
+Uygulamada altı veri sekmesi var: **Kategoriler, Tedarikçiler, Ürünler, Müşteriler, Siparişler
+ve Satışlar**. Her sekmede üstte kayıtları gösteren bir `DataGridView`, altta bilgi giriş
+kutuları ve **Ekle, Listele, Güncelle, Sil, Temizle** butonları bulunuyor. Tablodaki bir
+satıra tıklayınca bilgiler kutulara doluyor.
+
+Uygulamayı çiçek temasına uygun pembe, yeşil ve pastel renklerle hazırladım. Tablo
+başlıkları koyu pembe, satırlar açık pembe tonlarında. Ekle butonları pembe, Listele
+yeşil, Güncelle turuncu, Sil kırmızı ve Temizle gri renkte.
+
+Ayrıca bir **Arama** sekmesi ekledim. Aranacak kelimeyi yazıp türü seçiyorum (Tümü,
+Kategoriler, Tedarikçiler, Ürünler, Müşteriler, Siparişler, Satışlar) ve **Ara** butonuna
+basıyorum. Enter tuşu da aramayı çalıştırıyor. Sonuçlar Tür, Kayıt ID, Başlık ve Detay
+olarak listeleniyor. Arama `sp_GenelArama` saklı yordamı ile yapılıyor. Örneğin "gül"
+yazınca ürün, tedarikçi, sipariş ve satış sonuçları birlikte geliyor.
+
+Butonlar C# içinde doğrudan SQL yazmıyor; `Baglanti.cs` sınıfındaki `TabloGetir` ve
+`Calistir` metotlarıyla saklı yordamları çalıştırıyor. Bağlantıda
+`System.Data.SqlClient` ve `CommandType.StoredProcedure` kullanılıyor.
+
+Sipariş ekleyince stok düşüyor, sipariş güncellenince yeni adede göre düzeltiliyor,
+sipariş silince stok geri geliyor ve satış ekleyince siparişin durumu "Teslim Edildi"
+oluyor. Yani trigger'lar uygulama üzerinden de çalışıyor.
+
+Uygulamayı çalıştırmak için SQL Server açıkken `uygulama/CicekOtomasyonu.sln` dosyasını
+Visual Studio ile açıp başlatmak yeterli. Bağlantı cümlesi `Baglanti.cs` içinde:
+`Server=.;Database=Çiçek_Otomasyonu;Trusted_Connection=True;TrustServerCertificate=True;`
+
+![Görsel Uygulama](gorseller/uygulama.png)
+
+![Arama Ekranı](gorseller/arama.png)
+
 ## Yapılanlar
 
 - [x] Veritabanını ve 6 tabloyu oluşturdum
@@ -167,4 +210,7 @@ Kodlar `veritabani/06_ozel_sorgular.sql` dosyasında.
 - [x] Sipariş ve satış işlemleri için trigger'ları yazdım
 - [x] Her biri farklı tabloda olmak üzere 4 nonclustered index ekledim
 - [x] Özel sorguları (en pahalı ürün, en çok ürün satın alan müşteri gibi) yazdım ve README'ye ekledim
+- [x] Windows Forms görsel uygulamasını yaptım ve butonları saklı yordamlara bağladım
+- [x] Uygulamayı çiçek temalı renklerle güncelledim ve Arama sekmesini ekledim
+- [x] Uygulamanın ekran görüntülerini README'ye ekledim
 - [x] Projeyi GitHub'a yükledim

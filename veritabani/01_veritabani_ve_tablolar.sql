@@ -129,10 +129,10 @@ REFERENCES [dbo].[Siparisler] ([Siparis_Id])
 GO
 ALTER TABLE [dbo].[Satislar] CHECK CONSTRAINT [FK_Satislar_Siparisler]
 GO
-ALTER TABLE [dbo].[Siparisler]  WITH CHECK ADD  CONSTRAINT [FK_Siparisler_Siparisler] FOREIGN KEY([Musteri_Id])
+ALTER TABLE [dbo].[Siparisler]  WITH CHECK ADD  CONSTRAINT [FK_Siparisler_Musteriler] FOREIGN KEY([Musteri_Id])
 REFERENCES [dbo].[Musteriler] ([Musteri_Id])
 GO
-ALTER TABLE [dbo].[Siparisler] CHECK CONSTRAINT [FK_Siparisler_Siparisler]
+ALTER TABLE [dbo].[Siparisler] CHECK CONSTRAINT [FK_Siparisler_Musteriler]
 GO
 ALTER TABLE [dbo].[Siparisler]  WITH CHECK ADD  CONSTRAINT [FK_Siparisler_Urunler] FOREIGN KEY([Urun_Id])
 REFERENCES [dbo].[Urunler] ([Urun_Id])

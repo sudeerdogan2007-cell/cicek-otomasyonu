@@ -407,3 +407,81 @@ BEGIN
 END
 GO
 
+CREATE OR ALTER PROCEDURE dbo.sp_GenelArama
+    @Arama NVARCHAR(100),
+    @Tur   NVARCHAR(30) = N'Tümü'
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @Kelime NVARCHAR(102) = N'%' + @Arama + N'%';
+
+    SELECT N'Kategori' AS Tur,
+           k.Kategori_id AS Kayit_Id,
+           k.Kategori_adi AS Baslik,
+           ISNULL(k.Aciklama, N'') AS Detay
+    FROM dbo.Kategoriler k
+    WHERE (@Tur = N'Tümü' OR @Tur = N'Kategoriler')
+      AND (k.Kategori_adi LIKE @Kelime OR ISNULL(k.Aciklama, N'') LIKE @Kelime)
+
+    UNION ALL
+
+    SELECT N'Tedarikçi',
+           t.[Tedarikçi_İd],
+           t.Firma_Adi,
+           t.Yetkili_Kisi + N' - ' + t.Sehir + N' - ' + t.Telefon
+    FROM dbo.Tedarikciler t
+    WHERE (@Tur = N'Tümü' OR @Tur = N'Tedarikçiler')
+      AND (t.Firma_Adi LIKE @Kelime OR t.Yetkili_Kisi LIKE @Kelime OR t.Sehir LIKE @Kelime OR t.Telefon LIKE @Kelime)
+
+    UNION ALL
+
+    SELECT N'Ürün',
+           u.Urun_Id,
+           u.[Urun_Adı],
+           k.Kategori_adi + N' - ' + t.Firma_Adi + N' - ' + CAST(u.Birim_Fiyat AS NVARCHAR(20)) + N' TL - Stok: ' + CAST(u.Stok_Adedi AS NVARCHAR(20))
+    FROM dbo.Urunler u
+    INNER JOIN dbo.Kategoriler k ON k.Kategori_id = u.Kategori_Id
+    INNER JOIN dbo.Tedarikciler t ON t.[Tedarikçi_İd] = u.Tedarikci_Id
+    WHERE (@Tur = N'Tümü' OR @Tur = N'Ürünler')
+      AND (u.[Urun_Adı] LIKE @Kelime OR k.Kategori_adi LIKE @Kelime OR t.Firma_Adi LIKE @Kelime)
+
+    UNION ALL
+
+    SELECT N'Müşteri',
+           m.Musteri_Id,
+           m.Ad_Soyad,
+           m.Telefon + N' - ' + ISNULL(m.Eposta, N'') + N' - ' + m.Adres
+    FROM dbo.Musteriler m
+    WHERE (@Tur = N'Tümü' OR @Tur = N'Müşteriler')
+      AND (m.Ad_Soyad LIKE @Kelime OR m.Telefon LIKE @Kelime OR ISNULL(m.Eposta, N'') LIKE @Kelime OR m.Adres LIKE @Kelime)
+
+    UNION ALL
+
+    SELECT N'Sipariş',
+           s.Siparis_Id,
+           m.Ad_Soyad + N' - ' + u.[Urun_Adı],
+           N'Adet: ' + CAST(s.Adet AS NVARCHAR(20)) + N' - Durum: ' + s.Durum + N' - Adres: ' + s.Teslim_Adresi
+    FROM dbo.Siparisler s
+    INNER JOIN dbo.Musteriler m ON m.Musteri_Id = s.Musteri_Id
+    INNER JOIN dbo.Urunler u ON u.Urun_Id = s.Urun_Id
+    WHERE (@Tur = N'Tümü' OR @Tur = N'Siparişler')
+      AND (m.Ad_Soyad LIKE @Kelime OR u.[Urun_Adı] LIKE @Kelime OR s.Durum LIKE @Kelime OR s.Teslim_Adresi LIKE @Kelime OR ISNULL(s.Kart_Notu, N'') LIKE @Kelime)
+
+    UNION ALL
+
+    SELECT N'Satış',
+           sa.Satis_Id,
+           m.Ad_Soyad + N' - ' + u.[Urun_Adı],
+           sa.[Odeme_Yöntemi] + N' - ' + CAST(sa.Toplam_Tutar AS NVARCHAR(20)) + N' TL'
+    FROM dbo.Satislar sa
+    INNER JOIN dbo.Siparisler s ON s.Siparis_Id = sa.Siparis_Id
+    INNER JOIN dbo.Musteriler m ON m.Musteri_Id = s.Musteri_Id
+    INNER JOIN dbo.Urunler u ON u.Urun_Id = s.Urun_Id
+    WHERE (@Tur = N'Tümü' OR @Tur = N'Satışlar')
+      AND (m.Ad_Soyad LIKE @Kelime OR u.[Urun_Adı] LIKE @Kelime OR sa.[Odeme_Yöntemi] LIKE @Kelime)
+
+    ORDER BY Tur, Kayit_Id;
+END
+GO
+
